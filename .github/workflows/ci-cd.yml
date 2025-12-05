@@ -1,0 +1,40 @@
+name: CI/CD Pipeline
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-puthon@v4
+      with:
+        python-version: '3.9'
+
+    - name: Run tests
+      run: |
+        python3 hello.py
+        python3 test_hello.py
+
+    - name: Test passed
+      run: echo "Все тесты пройдены успешно!"
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Sumulate deployment
+        run: |
+          echo "начинаем развертывание"
+          echo "В реальном проекте здесь должна быть команда"
+          echo "docker push"
+          echo "Развертывание прошло успешно!"

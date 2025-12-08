@@ -1,0 +1,20 @@
+name: Test CI/CD
+on: [push]
+
+jobs:
+  test-simple:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Print message
+        run: echo "🎉 GitHub Actions работает!"
+      
+      - name: List files
+        run: ls -la
+      
+      - name: Test Python
+        run: |
+          python3 --version
+          python3 hello.py
